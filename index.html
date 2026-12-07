@@ -190,6 +190,7 @@ var T = {
     choices: ['הכול היה מצוין 👌', 'עיכוב / בעיה בטיסה', 'המלון לא כמו שציפינו', 'העברה / רכב', 'היה קשה להשיג אתכם', 'המחיר'],
     other: 'אחר', otherPh: 'מה?',
     better: 'מה היינו צריכים לעשות אחרת?', betterPh: 'בכנות – זה הכי עוזר לנו',
+    comment: 'רוצים להוסיף משהו? 💬', commentPh: 'כל מה שתרצו לספר לנו – מחמאה, הערה, רעיון',
     nps: 'כמה סביר שתמליצו עלינו לחבר?', npsLow: 'בכלל לא', npsHigh: 'בטוח',
     pub: 'אפשר לפרסם את מה שכתבתם כהמלצה? (שם פרטי בלבד)', yes: 'כן, בשמחה', no: 'לא, תודה',
     send: 'שליחה', sending: 'שולח…', req: 'נא למלא את השדות המסומנים', fail: 'משהו השתבש, נסו שוב',
@@ -207,6 +208,7 @@ var T = {
     choices: ['Всё было отлично 👌', 'Задержка / проблема с рейсом', 'Отель не как ожидали', 'Трансфер / машина', 'Было сложно с вами связаться', 'Цена'],
     other: 'Другое', otherPh: 'Что именно?',
     better: 'Что нам стоило сделать иначе?', betterPh: 'Честно – это помогает нам больше всего',
+    comment: 'Хотите что-то добавить? 💬', commentPh: 'Всё, что хотите нам сказать – комплимент, замечание, идея',
     nps: 'Насколько вероятно, что вы порекомендуете нас другу?', npsLow: 'Точно нет', npsHigh: 'Точно да',
     pub: 'Можно опубликовать ваш отзыв? (только имя)', yes: 'Да, конечно', no: 'Нет, спасибо',
     send: 'Отправить', sending: 'Отправляем…', req: 'Заполните отмеченные поля', fail: 'Что-то пошло не так, попробуйте ещё раз',
@@ -293,6 +295,7 @@ function render() {
   h += '<div class="card"><div class="q">' + t.better + '</div><textarea id="better" placeholder="' + t.betterPh + '"></textarea></div>';
   h += '<div class="card" id="c-nps"><div class="q">' + t.nps + ' <i>*</i></div><div class="chips nps">' + chips('nps', 0, 10) +
        '</div><div class="lab"><span>' + t.npsLow + '</span><span>' + t.npsHigh + '</span></div></div>';
+  h += '<div class="card"><div class="q">' + t.comment + '</div><textarea id="comment" placeholder="' + t.commentPh + '"></textarea></div>';
   h += '<div class="card"><div class="q">' + t.pub + '</div><div class="chips yn">' +
        '<button type="button" class="chip" data-k="publish" data-v="yes">' + t.yes + '</button>' +
        '<button type="button" class="chip" data-k="publish" data-v="no">' + t.no + '</button></div></div>';
@@ -345,7 +348,7 @@ function submitIt() {
     .withFailureHandler(function () { btn.disabled = false; btn.textContent = t.send; $('err').textContent = t.fail; $('err').style.display = 'block'; })
     .submitSurvey({
       lang: L, name: name, dest: $('dest').value.trim(), score: A.score, grid: A.grid,
-      issues: issues, better: $('better').value.trim(), nps: A.nps, publish: A.publish || ''
+      issues: issues, better: $('better').value.trim(), nps: A.nps, comment: $('comment').value.trim(), publish: A.publish || ''
     });
 }
 </script>
