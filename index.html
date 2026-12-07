@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html>
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ECHO FLY – איך הייתה חוויית הנופש?</title>
+<link rel="icon" href="logo.webp">
+<meta property="og:title" content="ECHO FLY – איך הייתה חוויית הנופש? · Как прошёл ваш отпуск?">
+<meta property="og:description" content="פחות מדקה · Меньше минуты">
+<meta property="og:image" content="https://echoflyagency.github.io/photo.webp">
+<meta property="og:url" content="https://echoflyagency.github.io/">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* צבעי הלוגו: כחול כהה, זהב-ורוד, שמנת */
+:root{--navy:#14304c;--navy2:#0d2238;--rose:#c4845f;--rose2:#e7b394;--cream:#fbf5ef;--sand:#f4e6da;--line:#eadbcf;--ink:#1d2a38;--muted:#7d6f66}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+.serif,h1,.half b{font-family:"Frank Ruhl Libre","Cormorant Garamond",Georgia,serif}
+html,body{height:100%}
+body{background:var(--navy2);color:var(--ink)}
+.wrap{max-width:480px;margin:0 auto;min-height:100%;background:var(--cream);position:relative}
+.rule{height:2px;background:linear-gradient(90deg,transparent,var(--rose) 20%,var(--rose2) 50%,var(--rose) 80%,transparent)}
+
+/* ---------- מסך 1: תמונה + שני כפתורים ---------- */
+#lang{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:flex;flex-direction:column;background:var(--navy2)}
+.hero{flex:0 0 54%;position:relative;overflow:hidden;background:var(--sand)}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.picks{flex:1;display:flex;flex-direction:column;min-height:0}
+.half{flex:1;border:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;font:inherit;position:relative}
+.half b{font-size:clamp(30px,9.5vw,42px);font-weight:700;letter-spacing:.5px}
+.half small{font-size:clamp(15px,4.4vw,19px);font-weight:500}
+.half:active{filter:brightness(.93)}
+.he{background:var(--navy);color:var(--cream)}
+.he small{color:var(--rose2)}
+.ru{background:var(--cream);color:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
+.ru small{color:var(--rose)}
+.ru b{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(32px,10vw,44px)}
+/* подсказка «нажмите» с анимацией */
+.tap{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:5px 14px;border-radius:20px;animation:pulse 1.8s ease-out infinite}
+.tap i{font-style:normal;display:inline-block;animation:tapf 1.8s ease-in-out infinite}
+.he .tap{background:rgba(231,179,148,.16);color:var(--rose2);border:1px solid rgba(231,179,148,.55)}
+.ru .tap{background:rgba(196,132,95,.08);color:var(--rose);border:1px solid rgba(196,132,95,.5)}
+.ru .tap,.ru .tap i{animation-delay:.9s}
+.half b{transition:transform .15s}
+.half:active b{transform:scale(.95)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(231,179,148,.6)}70%{box-shadow:0 0 0 12px rgba(231,179,148,0)}100%{box-shadow:0 0 0 0 rgba(231,179,148,0)}}
+@keyframes tapf{0%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}45%{transform:translateY(1px) scale(.88)}60%{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.tap,.tap i{animation:none}}
+
+/* ---------- מסך 2: הסקר ---------- */
+#survey,#thanks{display:none}
+.top{background:#fff;text-align:center;padding:max(14px,env(safe-area-inset-top)) 16px 10px;position:relative}
+.top img{width:clamp(120px,38vw,170px);height:auto;display:block;margin:0 auto}
+.switch{position:absolute;top:max(12px,env(safe-area-inset-top));inset-inline-start:12px;background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:6px 14px;font-size:13px;color:var(--navy);cursor:pointer}
+.body{padding:18px max(14px,env(safe-area-inset-right)) calc(36px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+h1{font-size:clamp(24px,7vw,30px);color:var(--navy);margin-bottom:4px;font-weight:700;line-height:1.15}
+.lead{font-size:14px;color:var(--muted);margin-bottom:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.q{font-weight:600;font-size:16px;margin-bottom:10px;color:var(--navy)}
+.q i{color:var(--rose);font-style:normal}
+input[type=text],textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font-size:16px;background:var(--cream);color:var(--ink)}
+textarea{min-height:80px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--rose);border-color:transparent;background:#fff}
+.chips{display:flex;gap:6px}
+.chip{flex:1;min-width:0;padding:11px 0;border:1px solid var(--line);border-radius:12px;background:var(--cream);font-size:16px;color:var(--ink);cursor:pointer}
+.chip.on{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+.chips.nps{flex-wrap:wrap}
+.chips.nps .chip{flex:0 0 calc((100% - 30px)/6)}
+.lab{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px}
+.row{margin:12px 0}
+.row>span{display:block;font-size:14px;margin-bottom:6px}
+.row .chip{padding:9px 0;font-size:15px}
+.row .chip[data-v=na]{flex:1.6;font-size:13px}
+.check{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:15px}
+.check input{width:20px;height:20px;accent-color:var(--navy);flex:none}
+#other{margin-top:6px;display:none}
+.combo{position:relative}
+.combo input{padding-inline-end:44px}
+.chev{position:absolute;top:0;bottom:0;inset-inline-end:0;width:44px;border:0;background:none;font-size:18px;color:var(--rose);cursor:pointer}
+.list{display:none;position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:20;background:#fff;border:1px solid var(--line);border-radius:12px;
+  max-height:min(260px,45vh);overflow-y:auto;-webkit-overflow-scrolling:touch;box-shadow:0 8px 22px rgba(13,34,56,.14)}
+.opt{padding:12px 14px;font-size:16px;border-bottom:1px solid #f3ebe4;cursor:pointer}
+.opt:last-child{border-bottom:0}
+.opt:active,.opt:hover{background:var(--sand)}
+.opt.typed{color:var(--navy);background:var(--cream)}
+.yn{display:flex;gap:8px}
+#send{width:100%;padding:16px;border:0;border-radius:30px;background:var(--navy);color:var(--cream);font-size:17px;font-weight:600;margin-top:8px;cursor:pointer;box-shadow:inset 0 -3px 0 var(--rose)}
+#send:disabled{opacity:.6}
+.err{color:#b3261e;font-size:13px;margin-top:8px;display:none}
+.bad{outline:2px solid #b3261e;outline-offset:2px}
+
+/* ---------- מסך 3: תודה ---------- */
+#thanks .body{text-align:center;padding-top:22px}
+#thanks .logo{width:clamp(130px,40vw,180px);height:auto;margin:0 auto 6px;display:block}
+#thanks .ph{width:clamp(130px,42vw,190px);height:clamp(130px,42vw,190px);border-radius:50%;object-fit:cover;object-position:50% 22%;border:3px solid #fff;box-shadow:0 0 0 2px var(--rose2);margin:14px auto 16px;display:block}
+#thanks h1{font-size:28px}
+#thanks p{font-size:16px;color:var(--muted);margin-top:8px;line-height:1.5}
+.foot{font-size:13px;color:var(--muted);margin-top:24px}
+
+/* ---------- התאמה לכל מסך ---------- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-width:350px){
+  .body{padding-left:10px;padding-right:10px}
+  .card{padding:12px 10px}
+  .q{font-size:15px}
+  .chips{gap:4px}
+  .chip{font-size:15px;padding:10px 0}
+  .chips.nps .chip{flex-basis:calc((100% - 20px)/6)}
+  .row .chip[data-v=na]{font-size:11px}
+  .check{font-size:14px}
+}
+@media (orientation:portrait) and (max-height:620px){ .hero{flex-basis:48%} }
+@media (orientation:landscape) and (max-height:540px){
+  #lang{flex-direction:row;max-width:none}
+  .hero{flex:0 0 50%}
+  .hero img{object-position:50% 12%}
+  .picks{padding-right:env(safe-area-inset-right)}
+  .ru{padding-bottom:0}
+  .wrap{max-width:640px}
+  .top img{width:110px}
+}
+@media (min-width:600px) and (min-height:541px){ .wrap,#lang{max-width:560px} }
+</style>
+<script>var IMG = { photo: 'photo.webp', logo: 'logo.webp' };</script>
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbzbXfAy3QngcidcIhmUnnCgq64hAESpEoMDOZFclvhc61_lMsvEJi5K8l9arYzeL_kv/exec';
+window.google = { script: { run: (function () {
+  var ok, fail, o = {
+    withSuccessHandler: function (f) { ok = f; return o; },
+    withFailureHandler: function (f) { fail = f; return o; },
+    submitSurvey: function (d) {
+      fetch(API, { method: 'POST', mode: 'no-cors', credentials: 'omit',
+                   headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) })
+        .then(function () { ok && ok(); })
+        .catch(function (e) { fail && fail(e); });
+    }
+  };
+  return o;
+})() } };
+</script>
+</head>
+<body>
+<div class="wrap">
+
+<!-- מסך 1: בחירת שפה -->
+<div id="lang">
+  <div class="hero"><img data-img="photo" alt="ECHO FLY"></div>
+  <div class="rule"></div>
+  <div class="picks">
+    <button class="half he" dir="rtl" onclick="pick('he')"><small>איך הייתה חוויית הנופש?</small><b>עברית</b><span class="tap"><i>👆</i>לחצו כאן</span></button>
+    <button class="half ru" dir="ltr" onclick="pick('ru')"><b>Русский</b><span class="tap"><i>👆</i>Нажмите здесь</span><small>Как прошёл ваш отпуск?</small></button>
+  </div>
+</div>
+
+<!-- מסך 2: הסקר -->
+<div id="survey">
+  <div class="top"><img data-img="logo" alt="ECHO FLY Travel Agency"><button class="switch" id="switchBtn" onclick="back()"></button></div>
+  <div class="rule"></div>
+  <div class="body" id="form"></div>
+</div>
+
+<!-- מסך 3: תודה -->
+<div id="thanks">
+  <div class="body">
+    <img class="logo" data-img="logo" alt="ECHO FLY">
+    <img class="ph" data-img="photo" alt="">
+    <h1 id="tyH"></h1>
+    <p id="tyP"></p>
+    <div class="foot">ECHO FLY ✈️ 054-896-5373</div>
+  </div>
+</div>
+
+</div>
+
+<script>document.querySelectorAll('img[data-img]').forEach(function (i) { i.src = IMG[i.getAttribute('data-img')]; });</script>
+<script>
+var T = {
+  he: {
+    dir: 'rtl', switchTo: 'Русский',
+    title: 'איך היה הטיול?', lead: 'פחות מדקה – וכל תשובה כנה עוזרת לנו להשתפר 🙏',
+    name: 'שם הנוסע/ת', namePh: 'שם מלא',
+    dest: 'לאן טסתם?', destPh: 'הקלידו או בחרו מהרשימה', useTyped: 'להשתמש ב:',
+    score: 'ציון כללי לחופשה', low: 'גרוע', high: 'מושלם',
+    grid: 'דרגו כל חלק', na: 'לא היה',
+    rows: { flight: '✈️ הטיסה', hotel: '🏨 המלון', transfer: '🚐 העברות / רכב', service: '💬 השירות שלנו' },
+    issues: 'היה משהו שלא עבד?',
+    choices: ['הכול היה מצוין 👌', 'עיכוב / בעיה בטיסה', 'המלון לא כמו שציפינו', 'העברה / רכב', 'היה קשה להשיג אתכם', 'המחיר'],
+    other: 'אחר', otherPh: 'מה?',
+    better: 'מה היינו צריכים לעשות אחרת?', betterPh: 'בכנות – זה הכי עוזר לנו',
+    nps: 'כמה סביר שתמליצו עלינו לחבר?', npsLow: 'בכלל לא', npsHigh: 'בטוח',
+    pub: 'אפשר לפרסם את מה שכתבתם כהמלצה? (שם פרטי בלבד)', yes: 'כן, בשמחה', no: 'לא, תודה',
+    send: 'שליחה', sending: 'שולח…', req: 'נא למלא את השדות המסומנים', fail: 'משהו השתבש, נסו שוב',
+    tyH: 'תודה רבה! ❤️', tyP: 'קוראים כל מילה.<br>מחכים לטיול הבא שלכם!'
+  },
+  ru: {
+    dir: 'ltr', switchTo: 'עברית',
+    title: 'Как прошла поездка?', lead: 'Меньше минуты – каждый честный ответ помогает нам стать лучше 🙏',
+    name: 'Имя путешественника', namePh: 'Имя и фамилия',
+    dest: 'Куда вы летали?', destPh: 'Начните вводить или выберите из списка', useTyped: 'Указать:',
+    score: 'Общая оценка отдыха', low: 'Плохо', high: 'Идеально',
+    grid: 'Оцените каждую часть', na: 'Не было',
+    rows: { flight: '✈️ Перелёт', hotel: '🏨 Отель', transfer: '🚐 Трансфер', service: '💬 Наш сервис' },
+    issues: 'Что-то пошло не так?',
+    choices: ['Всё было отлично 👌', 'Задержка / проблема с рейсом', 'Отель не как ожидали', 'Трансфер / машина', 'Было сложно с вами связаться', 'Цена'],
+    other: 'Другое', otherPh: 'Что именно?',
+    better: 'Что нам стоило сделать иначе?', betterPh: 'Честно – это помогает нам больше всего',
+    nps: 'Насколько вероятно, что вы порекомендуете нас другу?', npsLow: 'Точно нет', npsHigh: 'Точно да',
+    pub: 'Можно опубликовать ваш отзыв? (только имя)', yes: 'Да, конечно', no: 'Нет, спасибо',
+    send: 'Отправить', sending: 'Отправляем…', req: 'Заполните отмеченные поля', fail: 'Что-то пошло не так, попробуйте ещё раз',
+    tyH: 'Большое спасибо! ❤️', tyP: 'Мы читаем каждое слово.<br>Ждём вас в следующей поездке!'
+  }
+};
+
+var L = 'he', A = { grid: {} };
+
+/* רשימת יעדים – אפשר להוסיף/להסיר שורות. [עברית, רוסית] */
+var DEST = [
+  ['אתונה', 'Афины'], ['כרתים', 'Крит'], ['רודוס', 'Родос'], ['סלוניקי', 'Салоники'], ['כלקידיקי', 'Халкидики'],
+  ['סנטוריני', 'Санторини'], ['מיקונוס', 'Миконос'], ['קורפו', 'Корфу'], ['זקינתוס', 'Закинф'],
+  ['לרנקה', 'Ларнака'], ['פאפוס', 'Пафос'], ['איה נאפה', 'Айя-Напа'],
+  ['בטומי', 'Батуми'], ['טביליסי', 'Тбилиси'], ['באקו', 'Баку'], ['ירוואן', 'Ереван'],
+  ['בודפשט', 'Будапешт'], ['פראג', 'Прага'], ['וינה', 'Вена'], ['ברלין', 'Берлин'], ['מינכן', 'Мюнхен'],
+  ['ורשה', 'Варшава'], ['קרקוב', 'Краков'], ['בוקרשט', 'Бухарест'], ['סופיה', 'София'], ['בורגס', 'Бургас'], ['ורנה', 'Варна'],
+  ['רומא', 'Рим'], ['מילאנו', 'Милан'], ['ונציה', 'Венеция'], ['נאפולי', 'Неаполь'], ['סיציליה', 'Сицилия'], ['אגם גארדה', 'Озеро Гарда'],
+  ['פריז', 'Париж'], ['ניס', 'Ницца'], ['לונדון', 'Лондон'], ['אמסטרדם', 'Амстердам'],
+  ['ברצלונה', 'Барселона'], ['מדריד', 'Мадрид'], ['ליסבון', 'Лиссабон'], ['מדיירה', 'Мадейра'],
+  ['שווייץ', 'Швейцария'], ['אוסטריה – אלפים', 'Австрийские Альпы'], ['מונטנגרו', 'Черногория'], ['מלטה', 'Мальта'],
+  ['דובאי', 'Дубай'], ['אבו דאבי', 'Абу-Даби'], ['מרקש', 'Марракеш'],
+  ['תאילנד – בנגקוק', 'Таиланд – Бангкок'], ['תאילנד – פוקט', 'Таиланд – Пхукет'], ['תאילנד – קוסמוי', 'Таиланд – Самуи'],
+  ['וייטנאם', 'Вьетнам'], ['גואה', 'Гоа'], ['סרי לנקה', 'Шри-Ланка'], ['באלי', 'Бали'], ['טוקיו', 'Токио'],
+  ['סיישל', 'Сейшелы'], ['מאוריציוס', 'Маврикий'], ['מלדיביים', 'Мальдивы'], ['זנזיבר', 'Занзибар'],
+  ['ניו יורק', 'Нью-Йорк'], ['מיאמי', 'Майами'], ['לוס אנג׳לס', 'Лос-Анджелес'], ['קנקון', 'Канкун'],
+  ['אילת', 'Эйлат']
+];
+
+function initCombo() {
+  var inp = $('dest'), list = $('destList'), chev = $('destChev');
+  function draw() {
+    var q = inp.value.trim().toLowerCase(), h = '', n = 0;
+    DEST.forEach(function (d) {
+      var label = L === 'ru' ? d[1] : d[0];
+      if (!q || d[0].toLowerCase().indexOf(q) > -1 || d[1].toLowerCase().indexOf(q) > -1) {
+        h += '<div class="opt" data-d="' + esc(label) + '">' + esc(label) + '</div>'; n++;
+      }
+    });
+    if (q && !DEST.some(function (d) { return d[0].toLowerCase() === q || d[1].toLowerCase() === q; })) {
+      h = '<div class="opt typed" data-d="' + esc(inp.value.trim()) + '">' + T[L].useTyped + ' <b>' + esc(inp.value.trim()) + '</b></div>' + h;
+    }
+    list.innerHTML = h;
+    list.style.display = h ? 'block' : 'none';
+  }
+  function close() { list.style.display = 'none'; }
+  inp.addEventListener('focus', function () { draw(); setTimeout(function () { inp.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 250); });
+  inp.addEventListener('input', draw);
+  chev.addEventListener('click', function () { if (list.style.display === 'block') close(); else { draw(); inp.focus(); } });
+  list.addEventListener('mousedown', function (e) { e.preventDefault(); });
+  list.addEventListener('click', function (e) {
+    var o = e.target.closest('.opt'); if (!o) return;
+    inp.value = o.getAttribute('data-d'); close(); inp.blur();
+  });
+  inp.addEventListener('blur', function () { setTimeout(close, 150); });
+}
+
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+function chips(key, from, to, extra) {
+  var h = '';
+  for (var i = from; i <= to; i++) h += '<button type="button" class="chip" data-k="' + key + '" data-v="' + i + '">' + i + '</button>';
+  if (extra) h += '<button type="button" class="chip" data-k="' + key + '" data-v="na">' + extra + '</button>';
+  return h;
+}
+
+function render() {
+  var t = T[L], h = '';
+  h += '<h1>' + t.title + '</h1><p class="lead">' + t.lead + '</p>';
+  h += '<div class="card" id="c-name"><div class="q">' + t.name + ' <i>*</i></div><input type="text" id="name" autocomplete="name" placeholder="' + t.namePh + '"></div>';
+  h += '<div class="card"><div class="q">' + t.dest + '</div><div class="combo">' +
+       '<input type="text" id="dest" autocomplete="off" placeholder="' + t.destPh + '">' +
+       '<button type="button" class="chev" id="destChev" aria-label="list">▾</button>' +
+       '<div class="list" id="destList"></div></div></div>';
+  h += '<div class="card" id="c-score"><div class="q">' + t.score + ' <i>*</i></div><div class="chips">' + chips('score', 1, 5) +
+       '</div><div class="lab"><span>' + t.low + '</span><span>' + t.high + '</span></div></div>';
+  h += '<div class="card"><div class="q">' + t.grid + ' <span style="font-weight:400;font-size:13px;color:#7a8a9a">(1–5)</span></div>';
+  for (var k in t.rows) h += '<div class="row"><span>' + t.rows[k] + '</span><div class="chips">' + chips('g_' + k, 1, 5, t.na) + '</div></div>';
+  h += '</div>';
+  h += '<div class="card"><div class="q">' + t.issues + '</div>';
+  t.choices.forEach(function (c) { h += '<label class="check"><input type="checkbox" class="iss" value="' + esc(c) + '">' + c + '</label>'; });
+  h += '<label class="check"><input type="checkbox" id="otherChk">' + t.other + '</label><input type="text" id="other" placeholder="' + t.otherPh + '"></div>';
+  h += '<div class="card"><div class="q">' + t.better + '</div><textarea id="better" placeholder="' + t.betterPh + '"></textarea></div>';
+  h += '<div class="card" id="c-nps"><div class="q">' + t.nps + ' <i>*</i></div><div class="chips nps">' + chips('nps', 0, 10) +
+       '</div><div class="lab"><span>' + t.npsLow + '</span><span>' + t.npsHigh + '</span></div></div>';
+  h += '<div class="card"><div class="q">' + t.pub + '</div><div class="chips yn">' +
+       '<button type="button" class="chip" data-k="publish" data-v="yes">' + t.yes + '</button>' +
+       '<button type="button" class="chip" data-k="publish" data-v="no">' + t.no + '</button></div></div>';
+  h += '<button id="send" onclick="submitIt()">' + t.send + '</button><div class="err" id="err"></div>';
+
+  $('form').innerHTML = h;
+  $('switchBtn').textContent = t.switchTo;
+  document.documentElement.dir = t.dir;
+  document.documentElement.lang = L;
+  initCombo();
+  $('otherChk').onchange = function () { $('other').style.display = this.checked ? 'block' : 'none'; };
+  A = { grid: {} };
+}
+
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('.chip');
+  if (!b) return;
+  var k = b.getAttribute('data-k'), v = b.getAttribute('data-v');
+  document.querySelectorAll('.chip[data-k="' + k + '"]').forEach(function (x) { x.classList.remove('on'); });
+  b.classList.add('on');
+  if (k.indexOf('g_') === 0) A.grid[k.slice(2)] = v; else A[k] = v;
+  var card = b.closest('.card'); if (card) card.classList.remove('bad');
+});
+
+function show(id) {
+  ['lang', 'survey', 'thanks'].forEach(function (s) { $(s).style.display = s === id ? (s === 'lang' ? 'flex' : 'block') : 'none'; });
+  window.scrollTo(0, 0);
+}
+
+function pick(l) { L = l; render(); show('survey'); }
+function back() { pick(L === 'he' ? 'ru' : 'he'); }
+
+function submitIt() {
+  var t = T[L], ok = true;
+  var name = $('name').value.trim();
+  [['c-name', !name], ['c-score', !A.score], ['c-nps', A.nps === undefined]].forEach(function (p) {
+    $(p[0]).classList.toggle('bad', p[1]); if (p[1]) ok = false;
+  });
+  $('name').oninput = function () { $('c-name').classList.remove('bad'); };
+  if (!ok) { $('err').textContent = t.req; $('err').style.display = 'block'; document.querySelector('.bad').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  $('err').style.display = 'none';
+
+  var issues = [];
+  document.querySelectorAll('.iss:checked').forEach(function (c) { issues.push(c.value); });
+  if ($('otherChk').checked && $('other').value.trim()) issues.push(t.other + ': ' + $('other').value.trim());
+
+  var btn = $('send'); btn.disabled = true; btn.textContent = t.sending;
+  google.script.run
+    .withSuccessHandler(function () { $('tyH').innerHTML = t.tyH; $('tyP').innerHTML = t.tyP; show('thanks'); })
+    .withFailureHandler(function () { btn.disabled = false; btn.textContent = t.send; $('err').textContent = t.fail; $('err').style.display = 'block'; })
+    .submitSurvey({
+      lang: L, name: name, dest: $('dest').value.trim(), score: A.score, grid: A.grid,
+      issues: issues, better: $('better').value.trim(), nps: A.nps, publish: A.publish || ''
+    });
+}
+</script>
+</body>
+</html>
