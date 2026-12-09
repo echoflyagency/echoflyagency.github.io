@@ -352,10 +352,7 @@ function show(id) {
 function pick(l) { L = l; render(); show('survey'); }
 function back() { pick(L === 'he' ? 'ru' : 'he'); }
 
-/* מסך תודה: מרוצים (9–10) – כפתור המלצה בוואטסאפ; לא מרוצים (0–6) – נחזור אליכם */
-function waUrl(text) { return 'https://wa.me/972548965373?text=' + encodeURIComponent(text); }
-
-/* ---------- כרטיס המלצה: לוגו + תמונה + ההמלצה במסגרת (1080×1350, מתאים לאינסטגרם) ---------- */
+/* ---------- כרטיס המלצה בסגנון צ'אט וואטסאפ (1080×1350, מתאים לאינסטגרם) ---------- */
 function loadImg(src) {
   return new Promise(function (ok) {
     if (!src) return ok(null);
@@ -364,95 +361,153 @@ function loadImg(src) {
 }
 
 function wrapLines(x, text, maxW) {
-  var words = text.replace(/\s+/g, ' ').split(' '), lines = [], cur = '';
-  words.forEach(function (w) {
-    var test = cur ? cur + ' ' + w : w;
-    if (x.measureText(test).width > maxW && cur) { lines.push(cur); cur = w; } else cur = test;
+  var out = [];
+  String(text).split(/\n/).forEach(function (para) {
+    var words = para.replace(/\s+/g, ' ').trim().split(' '), cur = '';
+    words.forEach(function (w) {
+      var test = cur ? cur + ' ' + w : w;
+      if (x.measureText(test).width > maxW && cur) { out.push(cur); cur = w; } else cur = test;
+    });
+    out.push(cur);
   });
-  if (cur) lines.push(cur);
-  return lines;
+  return out;
 }
 
-function stars() {
-  var v = [], g = A.grid;
-  for (var k in g) if (g[k] !== 'na') v.push(Number(g[k]));
-  var s = v.length ? Math.round(v.reduce(function (a, b) { return a + b; }, 0) / v.length) : (Number(A.nps) >= 9 ? 5 : 4);
-  return Math.max(1, Math.min(5, s));
+function rrect(x, X, Y, w, h, r) {
+  x.beginPath();
+  x.moveTo(X + r, Y); x.lineTo(X + w - r, Y); x.quadraticCurveTo(X + w, Y, X + w, Y + r);
+  x.lineTo(X + w, Y + h - r); x.quadraticCurveTo(X + w, Y + h, X + w - r, Y + h);
+  x.lineTo(X + r, Y + h); x.quadraticCurveTo(X, Y + h, X, Y + h - r);
+  x.lineTo(X, Y + r); x.quadraticCurveTo(X, Y, X + r, Y); x.closePath();
 }
 
 function makeCard(name, dest, rv) {
-  var W = 1080, H = 1350, rtl = L === 'he';
-  var fam = rtl ? '"Frank Ruhl Libre", serif' : '"Cormorant Garamond", serif', it = rtl ? '' : 'italic ';
-  var fonts = document.fonts ? Promise.all([document.fonts.load('50px "Frank Ruhl Libre"'), document.fonts.load('italic 50px "Cormorant Garamond"'), document.fonts.load('bold 40px "Cormorant Garamond"')]).catch(function () {}) : null;
-  return Promise.all([loadImg(IMG.logo), loadImg(PHOTO), fonts]).then(function (r) {
+  var d = new Date(), p2 = function (n) { return (n < 10 ? '0' : '') + n; };
+  return makeChatCard({ lang: L, name: name, dest: dest, text: rv, photo: PHOTO, logo: IMG.logo, time: p2(d.getHours()) + ':' + p2(d.getMinutes()) })
+      .catch(function () { return ''; });
+}
+
+function makeChatCard(o) {
+  // o: { lang, name, dest, text, photo, logo, time }
+  var W = 1080, H = 1350, rtl = o.lang === 'he';
+  var SANS = '"Segoe UI", Roboto, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", sans-serif';
+  var SERIF = rtl ? '"Frank Ruhl Libre", serif' : '"Cormorant Garamond", serif';
+  var first = String(o.name || '').trim().split(/\s+/)[0] || '';
+  var TX = rtl
+    ? { title: 'המלצה של לקוח ⭐', online: 'מחובר/ת', today: 'היום', input: 'הודעה',
+        ask: 'היי ' + first + '! 👋\nכאן ECHO FLY ✈️ איך הייתה החופשה' + (o.dest ? ' ב' + o.dest : '') + '? 🙏' }
+    : { title: 'Отзыв нашего клиента ⭐', online: 'в сети', today: 'Сегодня', input: 'Сообщение',
+        ask: 'Здравствуйте, ' + first + '! 👋\nЭто ECHO FLY ✈️ Как прошёл ваш отдых' + (o.dest ? ' (' + o.dest + ')' : '') + '? 🙏' };
+
+  return Promise.all([loadImg(o.logo), loadImg(o.photo), document.fonts ? document.fonts.ready : null]).then(function (r) {
     var logo = r[0], ph = r[1];
     var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-    var x = cv.getContext('2d'), cx = W / 2;
+    var x = cv.getContext('2d');
+
+    // רקע + לוגו + כותרת
     x.fillStyle = '#fbf5ef'; x.fillRect(0, 0, W, H);
-    x.strokeStyle = '#14304c'; x.lineWidth = 18; x.strokeRect(36, 36, W - 72, H - 72);
-    x.strokeStyle = '#c4845f'; x.lineWidth = 3; x.strokeRect(66, 66, W - 132, H - 132);
-    var y = 96;
-    if (logo) { var lw = 270, lh = lw * logo.height / logo.width; x.drawImage(logo, cx - lw / 2, y, lw, lh); y += lh + 26; } else y += 60;
-    var R = 115, cy = y + R;
-    x.save(); x.beginPath(); x.arc(cx, cy, R, 0, Math.PI * 2); x.closePath(); x.clip();
-    if (ph) {
-      var s = Math.max(2 * R / ph.width, 2 * R / ph.height), pw = ph.width * s, phh = ph.height * s;
-      x.drawImage(ph, cx - pw / 2, cy - phh / 2, pw, phh);
-    } else {
-      x.fillStyle = '#14304c'; x.fillRect(cx - R, cy - R, 2 * R, 2 * R);
-      x.fillStyle = '#fbf5ef'; x.font = 'bold 110px ' + fam; x.textAlign = 'center'; x.textBaseline = 'middle';
-      x.fillText(name.charAt(0).toUpperCase(), cx, cy + 6);
+    var y = 26;
+    if (logo) { var lh = 150, lw = lh * logo.width / logo.height; x.drawImage(logo, (W - lw) / 2, y, lw, lh); y += lh; }
+    x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.direction = rtl ? 'rtl' : 'ltr';
+    x.fillStyle = '#14304c'; x.font = '700 40px ' + SERIF; x.fillText(TX.title, W / 2, y + 44);
+
+    // מסגרת הצ'אט
+    var PX = 70, PY = y + 74, PW = W - 140, PH = H - 96 - PY, R = 36;
+    x.save(); x.shadowColor = 'rgba(20,48,76,.25)'; x.shadowBlur = 30; x.shadowOffsetY = 10;
+    rrect(x, PX, PY, PW, PH, R); x.fillStyle = '#ece5dd'; x.fill(); x.restore();
+    x.save(); rrect(x, PX, PY, PW, PH, R); x.clip();
+
+    // רקע וואטסאפ – דוגמה עדינה
+    x.fillStyle = '#ece5dd'; x.fillRect(PX, PY, PW, PH);
+    x.strokeStyle = 'rgba(160,140,115,.10)'; x.lineWidth = 2.5;
+    for (var gy = PY + 20; gy < PY + PH; gy += 70) for (var gx = PX + ((gy / 70) % 2 ? 0 : 35); gx < PX + PW; gx += 70) {
+      var k = (Math.round(gx * 7 + gy * 13)) % 4;
+      x.beginPath();
+      if (k === 0) x.arc(gx, gy, 9, 0, Math.PI * 2);
+      else if (k === 1) { x.moveTo(gx - 9, gy); x.lineTo(gx + 9, gy); x.moveTo(gx, gy - 9); x.lineTo(gx, gy + 9); }
+      else if (k === 2) { x.moveTo(gx - 9, gy + 7); x.lineTo(gx, gy - 9); x.lineTo(gx + 9, gy + 7); x.closePath(); }
+      else { rrect(x, gx - 8, gy - 8, 16, 16, 4); }
+      x.stroke();
     }
+
+    // כותרת הצ'אט (ירוק וואטסאפ): תמונה ושם הלקוח
+    var HH = 132; x.fillStyle = '#075e54'; x.fillRect(PX, PY, PW, HH);
+    var side = function (dd) { return rtl ? PX + PW - dd : PX + dd; };
+    x.fillStyle = '#fff'; x.font = '44px ' + SANS; x.textAlign = 'center';
+    x.fillText(rtl ? '→' : '←', side(40), PY + HH / 2 + 15);
+    var ar = 44, ax = side(112), ay = PY + HH / 2;
+    x.save(); x.beginPath(); x.arc(ax, ay, ar, 0, Math.PI * 2); x.clip();
+    if (ph) { var s = Math.max(2 * ar / ph.width, 2 * ar / ph.height); x.drawImage(ph, ax - ph.width * s / 2, ay - ph.height * s / 2, ph.width * s, ph.height * s); }
+    else { x.fillStyle = '#c4845f'; x.fillRect(ax - ar, ay - ar, 2 * ar, 2 * ar); x.fillStyle = '#fff'; x.font = '600 44px ' + SANS; x.fillText(first.charAt(0).toUpperCase(), ax, ay + 16); }
     x.restore();
-    x.beginPath(); x.arc(cx, cy, R + 5, 0, Math.PI * 2); x.strokeStyle = '#e7b394'; x.lineWidth = 8; x.stroke();
-    x.textAlign = 'center'; x.textBaseline = 'alphabetic';
-    y = cy + R + 70;
-    var st = stars();
-    x.fillStyle = '#c4845f'; x.font = '54px serif';
-    x.fillText('★★★★★'.slice(0, st) + '☆☆☆☆☆'.slice(0, 5 - st), cx, y);
-    var top = y + 40, bottom = H - 220, room = bottom - top, maxW = W - 280, size = 50, lines;
-    x.direction = rtl ? 'rtl' : 'ltr';
-    while (true) {
-      x.font = it + size + 'px ' + fam;
-      lines = wrapLines(x, rv, maxW);
-      if (lines.length * size * 1.4 <= room || size <= 26) break;
-      size -= 2;
+    x.textAlign = rtl ? 'right' : 'left';
+    x.fillStyle = '#fff'; x.font = '600 38px ' + SANS; x.fillText(first, side(176), PY + 60);
+    x.fillStyle = '#cfe9e5'; x.font = '27px ' + SANS; x.fillText(TX.online, side(176), PY + 100);
+    x.fillStyle = '#fff'; x.font = 'bold 40px ' + SANS; x.textAlign = 'center'; x.fillText('⋮', rtl ? PX + 40 : PX + PW - 40, PY + HH / 2 + 14);
+
+    // שורת כתיבה בתחתית
+    var IH = 110, IY = PY + PH - IH;
+    var pillX = rtl ? PX + 130 : PX + 20;
+    rrect(x, pillX, IY + 18, PW - 150, 74, 37); x.fillStyle = '#fff'; x.fill();
+    x.fillStyle = '#8696a0'; x.font = '30px ' + SANS; x.direction = rtl ? 'rtl' : 'ltr'; x.textAlign = rtl ? 'right' : 'left';
+    x.fillText('🙂  ' + TX.input, rtl ? PX + PW - 50 : PX + 50, IY + 66);
+    var mx = rtl ? PX + 62 : PX + PW - 62, my = IY + 55;
+    x.beginPath(); x.arc(mx, my, 37, 0, Math.PI * 2); x.fillStyle = '#00a884'; x.fill();
+    x.fillStyle = '#fff'; rrect(x, mx - 7, my - 18, 14, 24, 7); x.fill();
+    x.strokeStyle = '#fff'; x.lineWidth = 3; x.beginPath(); x.arc(mx, my - 2, 12, 0.15 * Math.PI, 0.85 * Math.PI); x.stroke();
+    x.beginPath(); x.moveTo(mx, my + 10); x.lineTo(mx, my + 17); x.stroke();
+
+    // בועות: השאלה שלנו (ירוקה) + ההמלצה של הלקוח (לבנה)
+    var top = PY + HH, bottom = IY - 18, maxBW = PW * 0.74, pad = 26, gap = 22;
+    function bubble(text, out, time, fs) {
+      x.font = fs + 'px ' + SANS; x.direction = rtl ? 'rtl' : 'ltr';
+      var lines = wrapLines(x, text, maxBW - 2 * pad), lh = fs * 1.32;
+      var tw = 0; lines.forEach(function (l) { tw = Math.max(tw, x.measureText(l).width); });
+      var metaW = out ? 120 : 84;
+      var w = Math.min(maxBW, Math.max(tw + 2 * pad, metaW + 2 * pad));
+      var h = lines.length * lh + pad + 44;
+      return { lines: lines, lh: lh, w: w, h: h, out: out, time: time, fs: fs };
     }
-    var lh2 = size * 1.4, maxL = Math.floor(room / lh2);
-    if (lines.length > maxL) { lines = lines.slice(0, maxL); lines[maxL - 1] += '…'; }
-    x.fillStyle = '#e7b394'; x.font = 'bold 150px Georgia, serif';
-    x.fillText('“', 150, top + 90); x.fillText('”', W - 150, bottom + 40);
-    x.fillStyle = '#14304c'; x.font = it + size + 'px ' + fam;
-    var ty = top + (room - lines.length * lh2) / 2 + size;
-    lines.forEach(function (ln, i) { x.fillText(ln, cx, ty + i * lh2); });
-    var first = name.split(/\s+/)[0];
-    x.font = 'bold 42px ' + fam;
-    x.fillText('— ' + first + (dest ? ', ' + dest : ''), cx, H - 150);
-    x.direction = 'ltr'; x.fillStyle = '#7a8a9a'; x.font = '28px Arial, sans-serif';
-    x.fillText('ECHO FLY  ·  054-896-5373', cx, H - 96);
-    return cv.toDataURL('image/jpeg', 0.86);
-  }).catch(function () { return ''; });
-}
+    function draw(b, by) {
+      var right = (b.out && !rtl) || (!b.out && rtl);
+      var bx = right ? PX + PW - 24 - b.w : PX + 24;
+      x.fillStyle = b.out ? '#d9fdd3' : '#ffffff';
+      x.save(); x.shadowColor = 'rgba(0,0,0,.13)'; x.shadowBlur = 2; x.shadowOffsetY = 2;
+      rrect(x, bx, by, b.w, b.h, 18); x.fill();
+      x.beginPath();   // זנב הבועה
+      if (right) { x.moveTo(bx + b.w - 18, by); x.lineTo(bx + b.w + 16, by); x.lineTo(bx + b.w, by + 22); }
+      else { x.moveTo(bx + 18, by); x.lineTo(bx - 16, by); x.lineTo(bx, by + 22); }
+      x.closePath(); x.fill(); x.restore();
+      x.fillStyle = '#111b21'; x.font = b.fs + 'px ' + SANS; x.direction = rtl ? 'rtl' : 'ltr';
+      x.textAlign = rtl ? 'right' : 'left';
+      var tx = rtl ? bx + b.w - pad : bx + pad;
+      b.lines.forEach(function (l, i) { x.fillText(l, tx, by + pad + b.fs * 0.95 + i * b.lh); });
+      x.direction = 'ltr'; x.textAlign = 'right'; x.font = '24px ' + SANS; x.fillStyle = '#667781';
+      var mxr = bx + b.w - 18, myb = by + b.h - 16;
+      if (b.out) { x.fillStyle = '#53bdeb'; x.font = 'bold 26px ' + SANS; x.fillText('✓✓', mxr, myb); mxr -= 44; x.fillStyle = '#667781'; x.font = '24px ' + SANS; }
+      x.fillText(b.time, mxr, myb);
+    }
+    var ask = bubble(TX.ask, true, '10:00', 34), rev, fs = 36;
+    var room = bottom - top - 90 - ask.h - gap;
+    for (;;) { rev = bubble(o.text, false, o.time, fs); if (rev.h <= room || fs <= 24) break; fs -= 2; }
+    if (rev.h > room) {   // קיצור טקסט ארוך מאוד
+      var maxL = Math.max(1, Math.floor((room - pad - 44) / rev.lh));
+      rev.lines = rev.lines.slice(0, maxL); rev.lines[maxL - 1] += '…'; rev.h = maxL * rev.lh + pad + 44;
+    }
+    var by2 = bottom - rev.h, by1 = by2 - gap - ask.h;
+    // תווית תאריך
+    x.font = '26px ' + SANS; x.direction = rtl ? 'rtl' : 'ltr'; x.textAlign = 'center';
+    var cw = x.measureText(TX.today).width + 40, chy = by1 - 70;
+    rrect(x, PX + PW / 2 - cw / 2, chy, cw, 46, 12); x.fillStyle = '#e1f3fb'; x.fill();
+    x.fillStyle = '#54656f'; x.fillText(TX.today, PX + PW / 2, chy + 32);
+    draw(ask, by1); draw(rev, by2);
+    x.restore();
 
-function canShareFiles() {
-  try { return !!(navigator.canShare && navigator.canShare({ files: [new File([''], 'a.jpg', { type: 'image/jpeg' })] })); } catch (e) { return false; }
-}
-
-function shareCard() {
-  fetch(CARD).then(function (r) { return r.blob(); }).then(function (b) {
-    return navigator.share({ files: [new File([b], 'echofly-review.jpg', { type: 'image/jpeg' })] });
-  }).catch(function () {});
-}
-
-function thanksExtra(t, nps, dest, rv, card) {
-  // הלקוח כתב המלצה – וואטסאפ נפתח לבד עם הטקסט שלו, נשאר רק ללחוץ "שליחה"
-  if (rv) return (nps <= 6 ? '<p>' + t.sorry + '</p>' : '') +
-      (card ? '<img class="rcard" src="' + card + '" alt="">' + (canShareFiles() ? '<button type="button" class="share" onclick="shareCard()">' + t.share + '</button>' : '') : '') +
-      '<p>' + t.waStep + '</p><a class="wa" href="' + waUrl(rv) + '">' + t.waSend + '</a>';
-  if (nps <= 6) return '<p>' + t.sorry + '</p>';
-  if (nps < 9) return '';
-  var msg = t.waMsg + (dest ? (L === 'ru' ? ' (' + dest + ')' : ' ל' + dest) : '') + ':\n';
-  return '<p>' + t.waP + '</p><a class="wa" href="' + waUrl(msg) + '" target="_blank" rel="noopener">' + t.waB + '</a>';
+    // חתימה
+    x.direction = 'ltr'; x.textAlign = 'center'; x.fillStyle = '#7a8a9a'; x.font = '28px ' + SANS;
+    x.fillText('ECHO FLY  ·  054-896-5373', W / 2, H - 40);
+    return cv.toDataURL('image/jpeg', 0.88);
+  });
 }
 
 function submitIt() {
@@ -476,7 +531,7 @@ function submitIt() {
   mk.then(function (card) {
     CARD = card;
     google.script.run
-      .withSuccessHandler(function () { $('tyH').innerHTML = t.tyH; $('tyP').innerHTML = t.tyP; $('tyX').innerHTML = thanksExtra(t, Number(A.nps), dest, rv, card); show('thanks'); if (rv) setTimeout(function () { location.href = waUrl(rv); }, card ? 4000 : 1500); })
+      .withSuccessHandler(function () { $('tyH').innerHTML = t.tyH; $('tyP').innerHTML = t.tyP; $('tyX').innerHTML = ''; show('thanks'); })
       .withFailureHandler(function () { btn.disabled = false; btn.textContent = t.send; $('err').textContent = t.fail; $('err').style.display = 'block'; })
       .submitSurvey({
         lang: L, name: name, dest: dest, grid: A.grid,
