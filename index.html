@@ -99,6 +99,13 @@ input:focus,textarea:focus{outline:2px solid var(--rose);border-color:transparen
 #thanks h1{font-size:28px}
 #thanks p{font-size:16px;color:var(--muted);margin-top:8px;line-height:1.5}
 .foot{font-size:13px;color:var(--muted);margin-top:24px}
+.wa{display:inline-block;background:#25D366;color:#fff;text-decoration:none;font-size:17px;font-weight:600;padding:14px 26px;border-radius:30px;margin-top:14px;box-shadow:0 4px 14px rgba(37,211,102,.35)}
+#tyX p{margin-top:18px}
+.rcard{width:100%;max-width:360px;border-radius:14px;box-shadow:0 6px 22px rgba(20,48,76,.18);margin:18px auto 4px;display:block}
+.share{display:inline-block;background:#fff;color:var(--navy);border:1.5px solid var(--navy);font-size:16px;font-weight:600;padding:12px 22px;border-radius:30px;margin-top:10px;cursor:pointer}
+.pbtn{display:inline-block;background:var(--cream);border:1.5px dashed var(--rose);color:var(--navy);font-size:15px;padding:11px 18px;border-radius:12px;cursor:pointer;vertical-align:middle}
+.pprev{width:64px;height:64px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-inline-start:12px;display:none;border:2px solid var(--rose2)}
+#photoIn{display:none}
 
 /* ---------- התאמה לכל מסך ---------- */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -169,6 +176,7 @@ window.google = { script: { run: (function () {
     <img class="ph" data-img="photo" alt="">
     <h1 id="tyH"></h1>
     <p id="tyP"></p>
+    <div id="tyX"></div>
     <div class="foot">ECHO FLY ✈️ 054-896-5373</div>
   </div>
 </div>
@@ -187,10 +195,14 @@ var T = {
     grid: 'דרגו כל חלק', na: 'לא היה',
     rows: { flight: '✈️ הטיסה', hotel: '🏨 המלון', transfer: '🚐 העברות / רכב', service: '💬 השירות שלנו' },
     issues: 'היה משהו שלא עבד?',
-    choices: ['הכול היה מצוין 👌', 'עיכוב / בעיה בטיסה', 'המלון לא כמו שציפינו', 'העברה / רכב', 'היה קשה להשיג אתכם', 'המחיר'],
+    choices: ['הכול היה מצוין 👌', 'עיכוב / בעיה בטיסה', 'המלון לא כמו שציפינו', 'העברה / רכב', 'היה קשה להשיג אתכם'],
     other: 'אחר', otherPh: 'מה?',
     better: 'מה היינו צריכים לעשות אחרת?', betterPh: 'בכנות – זה הכי עוזר לנו',
-    comment: 'רוצים להוסיף משהו? 💬', commentPh: 'כל מה שתרצו לספר לנו – מחמאה, הערה, רעיון',
+    waP: 'שמחים שנהניתם! 😊 נשמח מאוד להמלצה קצרה בוואטסאפ – אפשר גם לצרף תמונה מהטיול 📸', waB: 'כתבו לנו המלצה בוואטסאפ 💬',
+    waMsg: 'היי ECHO FLY! ההמלצה שלי על הטיול', sorry: 'מצטערים שלא הכול היה מושלם. ניצור איתכם קשר בקרוב 🙏',
+    review: 'ההמלצה שלכם על הטיול ✍️', reviewPh: 'כמה מילים על החוויה שלכם – אולי נשתף אותה (בשם פרטי בלבד)',
+    waStep: 'עוד צעד אחד: לחצו "שליחה" בוואטסאפ – וההמלצה שלכם תגיע אלינו 🙏', waSend: 'שליחת ההמלצה בוואטסאפ 💬',
+    photo: 'רוצים להוסיף תמונה? 📸', photoHint: 'שלכם או מהטיול – היא תופיע בכרטיס ההמלצה', photoBtn: 'בחירת תמונה', share: 'שיתוף הכרטיס 📤',
     nps: 'כמה סביר שתמליצו עלינו לחבר?', npsLow: 'בכלל לא', npsHigh: 'בטוח',
     pub: 'אפשר לפרסם את מה שכתבתם כהמלצה? (שם פרטי בלבד)', yes: 'כן, בשמחה', no: 'לא, תודה',
     send: 'שליחה', sending: 'שולח…', req: 'נא למלא את השדות המסומנים', fail: 'משהו השתבש, נסו שוב',
@@ -205,10 +217,14 @@ var T = {
     grid: 'Оцените каждую часть', na: 'Не было',
     rows: { flight: '✈️ Перелёт', hotel: '🏨 Отель', transfer: '🚐 Трансфер', service: '💬 Наш сервис' },
     issues: 'Что-то пошло не так?',
-    choices: ['Всё было отлично 👌', 'Задержка / проблема с рейсом', 'Отель не как ожидали', 'Трансфер / машина', 'Было сложно с вами связаться', 'Цена'],
+    choices: ['Всё было отлично 👌', 'Задержка / проблема с рейсом', 'Отель не как ожидали', 'Трансфер / машина', 'Было сложно с вами связаться'],
     other: 'Другое', otherPh: 'Что именно?',
     better: 'Что нам стоило сделать иначе?', betterPh: 'Честно – это помогает нам больше всего',
-    comment: 'Хотите что-то добавить? 💬', commentPh: 'Всё, что хотите нам сказать – комплимент, замечание, идея',
+    waP: 'Рады, что вам понравилось! 😊 Будем очень благодарны за короткий отзыв в WhatsApp – можно приложить фото из поездки 📸', waB: 'Написать отзыв в WhatsApp 💬',
+    waMsg: 'Привет, ECHO FLY! Мой отзыв о поездке', sorry: 'Жаль, что не всё было идеально. Мы скоро свяжемся с вами 🙏',
+    review: 'Ваш отзыв о поездке ✍️', reviewPh: 'Пара слов о ваших впечатлениях – возможно, мы поделимся им (только имя)',
+    waStep: 'Остался один шаг: нажмите «Отправить» в WhatsApp – и ваш отзыв дойдёт до нас 🙏', waSend: 'Отправить отзыв в WhatsApp 💬',
+    photo: 'Добавите фото? 📸', photoHint: 'Своё или из поездки – оно появится в карточке отзыва', photoBtn: 'Выбрать фото', share: 'Поделиться карточкой 📤',
     nps: 'Насколько вероятно, что вы порекомендуете нас другу?', npsLow: 'Точно нет', npsHigh: 'Точно да',
     pub: 'Можно опубликовать ваш отзыв? (только имя)', yes: 'Да, конечно', no: 'Нет, спасибо',
     send: 'Отправить', sending: 'Отправляем…', req: 'Заполните отмеченные поля', fail: 'Что-то пошло не так, попробуйте ещё раз',
@@ -216,7 +232,7 @@ var T = {
   }
 };
 
-var L = 'he', A = { grid: {} };
+var L = 'he', A = { grid: {} }, PHOTO = null, CARD = '';
 
 /* רשימת יעדים – אפשר להוסיף/להסיר שורות. [עברית, רוסית] */
 var DEST = [
@@ -284,8 +300,6 @@ function render() {
        '<input type="text" id="dest" autocomplete="off" placeholder="' + t.destPh + '">' +
        '<button type="button" class="chev" id="destChev" aria-label="list">▾</button>' +
        '<div class="list" id="destList"></div></div></div>';
-  h += '<div class="card" id="c-score"><div class="q">' + t.score + ' <i>*</i></div><div class="chips">' + chips('score', 1, 5) +
-       '</div><div class="lab"><span>' + t.low + '</span><span>' + t.high + '</span></div></div>';
   h += '<div class="card"><div class="q">' + t.grid + ' <span style="font-weight:400;font-size:13px;color:#7a8a9a">(1–5)</span></div>';
   for (var k in t.rows) h += '<div class="row"><span>' + t.rows[k] + '</span><div class="chips">' + chips('g_' + k, 1, 5, t.na) + '</div></div>';
   h += '</div>';
@@ -295,7 +309,9 @@ function render() {
   h += '<div class="card"><div class="q">' + t.better + '</div><textarea id="better" placeholder="' + t.betterPh + '"></textarea></div>';
   h += '<div class="card" id="c-nps"><div class="q">' + t.nps + ' <i>*</i></div><div class="chips nps">' + chips('nps', 0, 10) +
        '</div><div class="lab"><span>' + t.npsLow + '</span><span>' + t.npsHigh + '</span></div></div>';
-  h += '<div class="card"><div class="q">' + t.comment + '</div><textarea id="comment" placeholder="' + t.commentPh + '"></textarea></div>';
+  h += '<div class="card"><div class="q">' + t.review + '</div><textarea id="review" placeholder="' + t.reviewPh + '"></textarea></div>';
+  h += '<div class="card"><div class="q">' + t.photo + '</div><div style="font-size:13px;color:#7a8a9a;margin:-4px 0 10px">' + t.photoHint + '</div>' +
+       '<label class="pbtn" for="photoIn">' + t.photoBtn + '</label><img id="pprev" class="pprev" alt=""><input type="file" id="photoIn" accept="image/*"></div>';
   h += '<div class="card"><div class="q">' + t.pub + '</div><div class="chips yn">' +
        '<button type="button" class="chip" data-k="publish" data-v="yes">' + t.yes + '</button>' +
        '<button type="button" class="chip" data-k="publish" data-v="no">' + t.no + '</button></div></div>';
@@ -307,6 +323,14 @@ function render() {
   document.documentElement.lang = L;
   initCombo();
   $('otherChk').onchange = function () { $('other').style.display = this.checked ? 'block' : 'none'; };
+  PHOTO = null;
+  $('photoIn').onchange = function () {
+    PHOTO = null; $('pprev').style.display = 'none';
+    var f = this.files && this.files[0]; if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () { PHOTO = rd.result; $('pprev').src = PHOTO; $('pprev').style.display = 'inline-block'; };
+    rd.readAsDataURL(f);
+  };
   A = { grid: {} };
 }
 
@@ -328,10 +352,113 @@ function show(id) {
 function pick(l) { L = l; render(); show('survey'); }
 function back() { pick(L === 'he' ? 'ru' : 'he'); }
 
+/* מסך תודה: מרוצים (9–10) – כפתור המלצה בוואטסאפ; לא מרוצים (0–6) – נחזור אליכם */
+function waUrl(text) { return 'https://wa.me/972548965373?text=' + encodeURIComponent(text); }
+
+/* ---------- כרטיס המלצה: לוגו + תמונה + ההמלצה במסגרת (1080×1350, מתאים לאינסטגרם) ---------- */
+function loadImg(src) {
+  return new Promise(function (ok) {
+    if (!src) return ok(null);
+    var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = src;
+  });
+}
+
+function wrapLines(x, text, maxW) {
+  var words = text.replace(/\s+/g, ' ').split(' '), lines = [], cur = '';
+  words.forEach(function (w) {
+    var test = cur ? cur + ' ' + w : w;
+    if (x.measureText(test).width > maxW && cur) { lines.push(cur); cur = w; } else cur = test;
+  });
+  if (cur) lines.push(cur);
+  return lines;
+}
+
+function stars() {
+  var v = [], g = A.grid;
+  for (var k in g) if (g[k] !== 'na') v.push(Number(g[k]));
+  var s = v.length ? Math.round(v.reduce(function (a, b) { return a + b; }, 0) / v.length) : (Number(A.nps) >= 9 ? 5 : 4);
+  return Math.max(1, Math.min(5, s));
+}
+
+function makeCard(name, dest, rv) {
+  var W = 1080, H = 1350, rtl = L === 'he';
+  var fam = rtl ? '"Frank Ruhl Libre", serif' : '"Cormorant Garamond", serif', it = rtl ? '' : 'italic ';
+  var fonts = document.fonts ? Promise.all([document.fonts.load('50px "Frank Ruhl Libre"'), document.fonts.load('italic 50px "Cormorant Garamond"'), document.fonts.load('bold 40px "Cormorant Garamond"')]).catch(function () {}) : null;
+  return Promise.all([loadImg(IMG.logo), loadImg(PHOTO), fonts]).then(function (r) {
+    var logo = r[0], ph = r[1];
+    var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var x = cv.getContext('2d'), cx = W / 2;
+    x.fillStyle = '#fbf5ef'; x.fillRect(0, 0, W, H);
+    x.strokeStyle = '#14304c'; x.lineWidth = 18; x.strokeRect(36, 36, W - 72, H - 72);
+    x.strokeStyle = '#c4845f'; x.lineWidth = 3; x.strokeRect(66, 66, W - 132, H - 132);
+    var y = 96;
+    if (logo) { var lw = 270, lh = lw * logo.height / logo.width; x.drawImage(logo, cx - lw / 2, y, lw, lh); y += lh + 26; } else y += 60;
+    var R = 115, cy = y + R;
+    x.save(); x.beginPath(); x.arc(cx, cy, R, 0, Math.PI * 2); x.closePath(); x.clip();
+    if (ph) {
+      var s = Math.max(2 * R / ph.width, 2 * R / ph.height), pw = ph.width * s, phh = ph.height * s;
+      x.drawImage(ph, cx - pw / 2, cy - phh / 2, pw, phh);
+    } else {
+      x.fillStyle = '#14304c'; x.fillRect(cx - R, cy - R, 2 * R, 2 * R);
+      x.fillStyle = '#fbf5ef'; x.font = 'bold 110px ' + fam; x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.fillText(name.charAt(0).toUpperCase(), cx, cy + 6);
+    }
+    x.restore();
+    x.beginPath(); x.arc(cx, cy, R + 5, 0, Math.PI * 2); x.strokeStyle = '#e7b394'; x.lineWidth = 8; x.stroke();
+    x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+    y = cy + R + 70;
+    var st = stars();
+    x.fillStyle = '#c4845f'; x.font = '54px serif';
+    x.fillText('★★★★★'.slice(0, st) + '☆☆☆☆☆'.slice(0, 5 - st), cx, y);
+    var top = y + 40, bottom = H - 220, room = bottom - top, maxW = W - 280, size = 50, lines;
+    x.direction = rtl ? 'rtl' : 'ltr';
+    while (true) {
+      x.font = it + size + 'px ' + fam;
+      lines = wrapLines(x, rv, maxW);
+      if (lines.length * size * 1.4 <= room || size <= 26) break;
+      size -= 2;
+    }
+    var lh2 = size * 1.4, maxL = Math.floor(room / lh2);
+    if (lines.length > maxL) { lines = lines.slice(0, maxL); lines[maxL - 1] += '…'; }
+    x.fillStyle = '#e7b394'; x.font = 'bold 150px Georgia, serif';
+    x.fillText('“', 150, top + 90); x.fillText('”', W - 150, bottom + 40);
+    x.fillStyle = '#14304c'; x.font = it + size + 'px ' + fam;
+    var ty = top + (room - lines.length * lh2) / 2 + size;
+    lines.forEach(function (ln, i) { x.fillText(ln, cx, ty + i * lh2); });
+    var first = name.split(/\s+/)[0];
+    x.font = 'bold 42px ' + fam;
+    x.fillText('— ' + first + (dest ? ', ' + dest : ''), cx, H - 150);
+    x.direction = 'ltr'; x.fillStyle = '#7a8a9a'; x.font = '28px Arial, sans-serif';
+    x.fillText('ECHO FLY  ·  054-896-5373', cx, H - 96);
+    return cv.toDataURL('image/jpeg', 0.86);
+  }).catch(function () { return ''; });
+}
+
+function canShareFiles() {
+  try { return !!(navigator.canShare && navigator.canShare({ files: [new File([''], 'a.jpg', { type: 'image/jpeg' })] })); } catch (e) { return false; }
+}
+
+function shareCard() {
+  fetch(CARD).then(function (r) { return r.blob(); }).then(function (b) {
+    return navigator.share({ files: [new File([b], 'echofly-review.jpg', { type: 'image/jpeg' })] });
+  }).catch(function () {});
+}
+
+function thanksExtra(t, nps, dest, rv, card) {
+  // הלקוח כתב המלצה – וואטסאפ נפתח לבד עם הטקסט שלו, נשאר רק ללחוץ "שליחה"
+  if (rv) return (nps <= 6 ? '<p>' + t.sorry + '</p>' : '') +
+      (card ? '<img class="rcard" src="' + card + '" alt="">' + (canShareFiles() ? '<button type="button" class="share" onclick="shareCard()">' + t.share + '</button>' : '') : '') +
+      '<p>' + t.waStep + '</p><a class="wa" href="' + waUrl(rv) + '">' + t.waSend + '</a>';
+  if (nps <= 6) return '<p>' + t.sorry + '</p>';
+  if (nps < 9) return '';
+  var msg = t.waMsg + (dest ? (L === 'ru' ? ' (' + dest + ')' : ' ל' + dest) : '') + ':\n';
+  return '<p>' + t.waP + '</p><a class="wa" href="' + waUrl(msg) + '" target="_blank" rel="noopener">' + t.waB + '</a>';
+}
+
 function submitIt() {
   var t = T[L], ok = true;
   var name = $('name').value.trim();
-  [['c-name', !name], ['c-score', !A.score], ['c-nps', A.nps === undefined]].forEach(function (p) {
+  [['c-name', !name], ['c-nps', A.nps === undefined]].forEach(function (p) {
     $(p[0]).classList.toggle('bad', p[1]); if (p[1]) ok = false;
   });
   $('name').oninput = function () { $('c-name').classList.remove('bad'); };
@@ -343,13 +470,19 @@ function submitIt() {
   if ($('otherChk').checked && $('other').value.trim()) issues.push(t.other + ': ' + $('other').value.trim());
 
   var btn = $('send'); btn.disabled = true; btn.textContent = t.sending;
-  google.script.run
-    .withSuccessHandler(function () { $('tyH').innerHTML = t.tyH; $('tyP').innerHTML = t.tyP; show('thanks'); })
-    .withFailureHandler(function () { btn.disabled = false; btn.textContent = t.send; $('err').textContent = t.fail; $('err').style.display = 'block'; })
-    .submitSurvey({
-      lang: L, name: name, dest: $('dest').value.trim(), score: A.score, grid: A.grid,
-      issues: issues, better: $('better').value.trim(), nps: A.nps, comment: $('comment').value.trim(), publish: A.publish || ''
-    });
+  var dest = $('dest').value.trim(), rv = $('review').value.trim();
+  // כרטיס המלצה – רק אם כתבו המלצה ואישרו פרסום
+  var mk = (rv && A.publish === 'yes') ? makeCard(name, dest, rv) : Promise.resolve('');
+  mk.then(function (card) {
+    CARD = card;
+    google.script.run
+      .withSuccessHandler(function () { $('tyH').innerHTML = t.tyH; $('tyP').innerHTML = t.tyP; $('tyX').innerHTML = thanksExtra(t, Number(A.nps), dest, rv, card); show('thanks'); if (rv) setTimeout(function () { location.href = waUrl(rv); }, card ? 4000 : 1500); })
+      .withFailureHandler(function () { btn.disabled = false; btn.textContent = t.send; $('err').textContent = t.fail; $('err').style.display = 'block'; })
+      .submitSurvey({
+        lang: L, name: name, dest: dest, grid: A.grid,
+        issues: issues, better: $('better').value.trim(), nps: A.nps, comment: rv, publish: A.publish || '', card: card
+      });
+  });
 }
 </script>
 </body>
